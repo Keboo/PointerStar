@@ -16,8 +16,8 @@ public partial class RoomControllerTests(WebApplicationFactory factory)
     {
         HttpClient client = Factory.CreateClient();
 
-        var responseString1 = await client.GetStringAsync("/api/room/generate");
-        var responseString2 = await client.GetStringAsync("/api/room/generate");
+        var responseString1 = await client.GetStringAsync("/api/room/generate", TestContext.Current.CancellationToken);
+        var responseString2 = await client.GetStringAsync("/api/room/generate", TestContext.Current.CancellationToken);
 
         Assert.False(string.IsNullOrWhiteSpace(responseString1));
         Assert.False(string.IsNullOrWhiteSpace(responseString2));
@@ -34,7 +34,7 @@ public partial class RoomControllerTests(WebApplicationFactory factory)
             Guid.NewGuid().ToString());
 
         HttpClient client = Factory.CreateClient();
-        var role = await client.GetFromJsonAsync<Role>($"/api/room/GetNewUserRole/{roomId}");
+        var role = await client.GetFromJsonAsync<Role>($"/api/room/GetNewUserRole/{roomId}", TestContext.Current.CancellationToken);
 
         Assert.Equal(Role.TeamMember, role);
     }

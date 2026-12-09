@@ -15,8 +15,8 @@ public partial class ClientConfigControllerTests(WebApplicationFactory factory)
     {
         HttpClient client = factory.CreateClient();
 
-        HttpResponseMessage response = await client.GetAsync("/api/client-config");
-        ClientConfigResponse? config = await response.Content.ReadFromJsonAsync<ClientConfigResponse>();
+        HttpResponseMessage response = await client.GetAsync("/api/client-config", TestContext.Current.CancellationToken);
+        ClientConfigResponse? config = await response.Content.ReadFromJsonAsync<ClientConfigResponse>(TestContext.Current.CancellationToken);
 
         response.EnsureSuccessStatusCode();
         Assert.Equal("application/json", response.Content.Headers.ContentType?.MediaType);

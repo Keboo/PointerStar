@@ -88,7 +88,7 @@ public partial class InMemoryRoomManagerTests : RoomManagerTests<InMemoryRoomMan
 
         await sut.ScheduleDisconnectAsync(userId, roomId, TimeSpan.FromMinutes(1));
         fakeTimeProvider.Advance(TimeSpan.FromMinutes(1));
-        await Task.Delay(TimeSpan.FromMilliseconds(100));
+        await Task.Delay(TimeSpan.FromMilliseconds(100), TestContext.Current.CancellationToken);
 
         // After the grace period, the facilitator should be removed.
         // Disconnecting the team member now leaves an empty room (returns null).
@@ -117,7 +117,7 @@ public partial class InMemoryRoomManagerTests : RoomManagerTests<InMemoryRoomMan
         await sut.ScheduleDisconnectAsync(userId, roomId, TimeSpan.FromMinutes(1));
         sut.CancelPendingDisconnect(userId);
         fakeTimeProvider.Advance(TimeSpan.FromMinutes(1));
-        await Task.Delay(TimeSpan.FromMilliseconds(100));
+        await Task.Delay(TimeSpan.FromMilliseconds(100), TestContext.Current.CancellationToken);
 
         // Grace period was cancelled so facilitator should still be in the room.
         // Disconnecting the team member should return the room still containing the facilitator.
