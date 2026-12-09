@@ -1,5 +1,8 @@
 {
   "appHost": {
     "path": "PointerStar/AppHost/PointerStar.AppHost.csproj"
+  },
+  "sdk": {
+    "version": "17.0.1"
   }
 }
