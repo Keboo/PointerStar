@@ -1,11 +1,3 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <ItemGroup>
-    <PackageReference Update="Microsoft.NET.Test.Sdk" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <PackageReference Include="Moq" />
-  </ItemGroup>
-
 </Project>

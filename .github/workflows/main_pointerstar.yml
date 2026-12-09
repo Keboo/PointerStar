@@ -46,23 +46,23 @@ jobs:
       - name: Set up .NET Core
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '10.x'
+          dotnet-version: '11.x'
 
       - name: dotnet build
         run: dotnet build --configuration Release -p:Version="${{ env.version }}"
 
       - name: dotnet test (shared)
-        run: dotnet test Tests/PointerStar.Shared.Tests/PointerStar.Shared.Tests.csproj --configuration Release --no-build --collect:"XPlat Code Coverage" --results-directory ./coverage
+        run: dotnet test --project Tests/PointerStar.Shared.Tests/PointerStar.Shared.Tests.csproj --configuration Release --no-build --coverlet --coverlet-output-format cobertura --results-directory ./coverage/shared
         timeout-minutes: 5
 
       - name: dotnet test (server)
-        run: dotnet test Tests/PointerStar.Server.Tests/PointerStar.Server.Tests.csproj --configuration Release --no-build --collect:"XPlat Code Coverage" --results-directory ./coverage
+        run: dotnet test --project Tests/PointerStar.Server.Tests/PointerStar.Server.Tests.csproj --configuration Release --no-build --coverlet --coverlet-output-format cobertura --results-directory ./coverage/server
         timeout-minutes: 5
 
       - name: ReportGenerator
         uses: danielpalme/ReportGenerator-GitHub-Action@5.6.3
         with:
-          reports: coverage/**/coverage.cobertura.xml
+          reports: coverage/**/coverage.cobertura*.xml
           targetdir: coveragereport
           reporttypes: Html;MarkdownSummaryGithub
           title: 'Code Coverage'
